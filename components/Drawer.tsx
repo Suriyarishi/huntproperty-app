@@ -5,8 +5,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   X, ChevronRight, Home, Search, PlusSquare, Heart, User, Settings, LogOut,
   BadgeDollarSign, Calculator, Palette, Scale, Users, Headphones, Star,
-  FileText, ShoppingBag, CreditCard, Facebook, Youtube, Linkedin, Instagram, Twitter, Megaphone, UserPlus, Building2, Briefcase
+  FileText, ShoppingBag, CreditCard, Facebook, Youtube, Linkedin, Instagram, Twitter, Megaphone, UserPlus, Building2, Briefcase, Bed,
+  ShieldCheck, QrCode, Truck, Baby, PhoneCall, Clock, Wrench, Sparkles, AlertTriangle, Car
 } from 'lucide-react';
+
 
 interface DrawerProps {
   user: {
@@ -54,11 +56,25 @@ export const Drawer: React.FC<DrawerProps> = ({ user, isOpen, onClose, onLogout 
       ]
     },
     {
+      title: "HuntHood Society Suite (8 Modules)",
+      items: [
+        { icon: ShieldCheck, label: "Module 1: Gate & Security", path: "/hunthood/gate" },
+        { icon: BadgeDollarSign, label: "Module 2: Society Payments", path: "/hunthood/payments" },
+        { icon: Wrench, label: "Module 3: Helpdesk & Complaints", path: "/hunthood/helpdesk" },
+        { icon: Sparkles, label: "Module 4: Amenities Booking", path: "/hunthood/amenities" },
+        { icon: Megaphone, label: "Module 5: Community & Notices", path: "/hunthood/community" },
+        { icon: AlertTriangle, label: "Module 6: SOS Panic Alarm", path: "/hunthood/sos" },
+        { icon: Car, label: "Module 7: Vehicle & Parking", path: "/hunthood/vehicles" },
+        { icon: ShoppingBag, label: "Module 8: Society Marketplace", path: "/hunthood/marketplace" },
+      ]
+    },
+    {
       title: "Our Service & Tools",
       items: [
         { icon: BadgeDollarSign, label: "Home Loan", path: "/home-loan" },
         { icon: Calculator, label: "Financial Calculators", path: "/calculators" },
         { icon: Calculator, label: "Property Cost Calculator", path: "/cost-calculator" },
+        { icon: Bed, label: "RommSpot", path: "/roomspot" },
         { icon: UserPlus, label: "Search Agents", path: "/search-agents" },
         { icon: Calculator, label: "Vastu Calculator", path: "/search" }, // Mock
         { icon: Palette, label: "Interior Design", path: "/search" }, // Mock

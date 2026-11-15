@@ -136,7 +136,7 @@ export const CalculatorsScreen: React.FC = () => {
   return (
     <div className="h-full bg-white flex flex-col relative overflow-y-auto no-scrollbar">
       {/* Header */}
-      <div className="flex-none px-4 py-4 flex items-center border-b border-gray-100 shadow-sm z-10 bg-white sticky top-0">
+      <div className="flex-none px-4 pt-9 pb-3 flex items-center border-b border-gray-100 shadow-sm z-10 bg-white sticky top-0">
         <button onClick={() => navigate(-1)} className="mr-4 p-2 hover:bg-gray-50 rounded-full transition-colors">
           <ArrowLeft size={20} className="text-gray-700" />
         </button>

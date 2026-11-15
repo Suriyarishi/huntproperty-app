@@ -16,7 +16,7 @@ export const ChatListScreen: React.FC<ChatListProps> = ({ chats }) => {
 
   return (
     <div className="h-full overflow-y-auto no-scrollbar bg-white pb-20">
-      <div className="sticky top-0 bg-white z-10 px-4 py-4 flex items-center border-b border-gray-100">
+      <div className="sticky top-0 bg-white z-10 px-4 pt-9 pb-3 flex items-center border-b border-gray-100">
         <button onClick={() => navigate('/')} className="mr-4 p-2 hover:bg-gray-50 rounded-full"><ArrowLeft size={20}/></button>
         <h1 className="font-bold text-xl">Messages</h1>
       </div>
@@ -107,7 +107,7 @@ export const ChatDetailScreen: React.FC<ChatDetailProps> = ({ chats, onSendMessa
   return (
     <div className="flex flex-col h-full bg-gray-50 relative">
       {/* Header */}
-      <div className="bg-white px-4 py-3 shadow-sm flex items-center justify-between z-10 shrink-0">
+      <div className="bg-white px-4 pt-9 pb-3 shadow-sm flex items-center justify-between z-10 shrink-0">
         <div className="flex items-center gap-3">
           <button onClick={() => navigate(-1)} className="p-2 hover:bg-gray-100 rounded-full">
             <ArrowLeft size={20} />

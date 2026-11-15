@@ -80,7 +80,7 @@ export const SettingsScreen: React.FC<{ onLogout?: () => void }> = ({ onLogout }
   return (
     <div className="h-full overflow-y-auto no-scrollbar bg-gray-50 relative">
       {/* Header */}
-      <div className="sticky top-0 bg-white z-10 px-4 py-4 flex items-center shadow-sm">
+      <div className="sticky top-0 bg-white z-10 px-4 pt-9 pb-3 flex items-center shadow-sm">
         <button onClick={() => navigate(-1)} className="mr-4 p-2 hover:bg-gray-50 rounded-full transition-colors">
           <ArrowLeft size={20} className="text-gray-700" />
         </button>

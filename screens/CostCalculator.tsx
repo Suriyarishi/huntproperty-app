@@ -182,7 +182,7 @@ export const CostCalculatorScreen: React.FC = () => {
   return (
     <div className="h-full bg-gray-50 flex flex-col relative overflow-hidden">
       {/* Header */}
-      <div className="flex-none px-4 py-4 flex items-center bg-white border-b border-gray-100 shadow-sm z-30">
+      <div className="flex-none px-4 pt-9 pb-3 flex items-center bg-white border-b border-gray-100 shadow-sm z-30">
         <button onClick={() => navigate(-1)} className="mr-3 p-2 hover:bg-gray-50 rounded-full transition-colors">
           <ArrowLeft size={20} className="text-gray-700" />
         </button>

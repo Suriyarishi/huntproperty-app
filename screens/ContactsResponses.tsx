@@ -26,7 +26,7 @@ export const ContactsResponsesScreen: React.FC = () => {
   return (
     <div className="h-full overflow-y-auto no-scrollbar bg-[#F8FAFC] relative pb-20">
       {/* Header */}
-      <div className="sticky top-0 bg-white z-20 px-5 py-4 flex items-center justify-between shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)]">
+      <div className="sticky top-0 bg-white z-20 px-5 pt-9 pb-3 flex items-center justify-between shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)]">
         <div className="flex items-center gap-3">
           <button onClick={() => navigate('/dashboard')} className="p-2 -ml-2 hover:bg-gray-50 rounded-full transition-colors active:scale-95">
             <ArrowLeft size={22} className="text-gray-800" />

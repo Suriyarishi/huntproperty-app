@@ -112,7 +112,7 @@ export const MySubscriptionScreen: React.FC = () => {
   return (
     <div className="h-full overflow-y-auto no-scrollbar bg-[#F8FAFC] relative flex flex-col">
       {/* Header */}
-      <div className="sticky top-0 bg-white z-30 px-5 py-4 flex items-center border-b border-gray-100 shadow-sm">
+      <div className="sticky top-0 bg-white z-30 px-5 pt-9 pb-3 flex items-center border-b border-gray-100 shadow-sm">
         <button onClick={() => navigate(-1)} className="mr-4 p-2 hover:bg-gray-50 rounded-full transition-colors active:scale-95">
           <ArrowLeft size={22} className="text-gray-800" />
         </button>

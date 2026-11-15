@@ -90,7 +90,7 @@ export const PropertyDetails: React.FC<Props> = ({ properties, toggleShortlist, 
       className="flex flex-col h-full bg-white font-sans relative overflow-hidden"
     >
       {/* Top Search Bar & Action Buttons */}
-      <div className="bg-white px-4 py-3 flex items-center gap-3 border-b border-gray-50 z-30">
+      <div className="bg-white px-4 pt-9 pb-3 flex items-center gap-3 border-b border-gray-50 z-30">
         <button onClick={() => navigate(-1)} className="p-2 text-gray-600 hover:bg-gray-100 rounded-full transition-colors">
           <ArrowLeft size={20} />
         </button>

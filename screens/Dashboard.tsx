@@ -51,7 +51,7 @@ export const DashboardScreen = ({ user }: { user?: any }) => {
   return (
     <div className="h-full overflow-y-auto no-scrollbar bg-gray-50 pb-24 relative">
       {/* Header */}
-      <div className="bg-white px-5 pt-6 pb-6 rounded-b-3xl shadow-sm sticky top-0 z-20">
+      <div className="bg-white px-5 pt-9 pb-6 rounded-b-3xl shadow-sm sticky top-0 z-20">
         <div className="flex justify-between items-start mb-6">
           <div className="flex items-center gap-3">
              <div className="relative">

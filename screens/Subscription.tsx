@@ -123,7 +123,7 @@ export const SubscriptionScreen: React.FC = () => {
   return (
     <div className="min-h-screen bg-white flex flex-col font-sans overflow-x-hidden">
       {/* Header */}
-      <div className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 px-4 py-4 flex items-center shadow-sm">
+      <div className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 px-4 pt-9 pb-3 flex items-center shadow-sm">
         <button 
           onClick={() => navigate(-1)} 
           className="p-2 -ml-2 hover:bg-gray-100 rounded-full transition-colors mr-2"

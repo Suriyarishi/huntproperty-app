@@ -85,7 +85,7 @@ export const ChangePasswordScreen: React.FC = () => {
   return (
     <div className="h-full overflow-y-auto no-scrollbar bg-white relative">
       {/* Header */}
-      <div className="sticky top-0 bg-white z-10 px-4 py-4 flex items-center border-b border-gray-100">
+      <div className="sticky top-0 bg-white z-10 px-4 pt-9 pb-3 flex items-center border-b border-gray-100">
         <button onClick={() => navigate(-1)} className="mr-4 p-2 hover:bg-gray-50 rounded-full">
           <ArrowLeft size={20} />
         </button>
