@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { HashRouter, Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Home, Search, PlusSquare, PlusCircle, Heart, User, Bell, MapPin, SlidersHorizontal, ChevronRight, Search as SearchIcon, MessageSquare, BadgeDollarSign, Palette, Scale, BarChart3, ShieldCheck, Users, FileCheck, ArrowRight, Plus, Menu, Building2, QrCode, Truck } from 'lucide-react';
+import { Home, Search, PlusSquare, PlusCircle, Heart, User, Bell, MapPin, SlidersHorizontal, ChevronRight, Search as SearchIcon, MessageSquare, BadgeDollarSign, Palette, Scale, BarChart3, ShieldCheck, Users, FileCheck, ArrowRight, Plus, Menu, Building2 } from 'lucide-react';
 import { PropertyDetails } from './screens/PropertyDetails';
 import { AddProperty } from './screens/AddProperty';
 import { AddProject } from './screens/AddProject';
@@ -36,25 +36,6 @@ import { CompareProjectsScreen } from './screens/CompareProjects';
 import { UnitDetailsScreen } from './screens/UnitDetails';
 import { ContactsResponsesScreen } from './screens/ContactsResponses';
 import { RoomSpot } from './screens/RoomSpot';
-import { HuntHoodScreen } from './screens/HuntHood';
-import { HuntHoodHub } from './screens/hunthood/HuntHoodHub';
-import { VisitorsLogScreen } from './screens/hunthood/VisitorsLogScreen';
-import { GuardsDirectoryScreen } from './screens/hunthood/GuardsDirectoryScreen';
-import { DailyHelpScreen } from './screens/hunthood/DailyHelpScreen';
-import { DailyHelpProfileScreen } from './screens/hunthood/DailyHelpProfileScreen';
-import { ResidentProfileScreen } from './screens/hunthood/ResidentProfileScreen';
-import { ResidentNotificationsScreen } from './screens/hunthood/ResidentNotificationsScreen';
-import { PreApproveScreen } from './screens/hunthood/PreApproveScreen';
-import { YourActionsScreen } from './screens/hunthood/YourActionsScreen';
-import { GateSecurityScreen } from './screens/hunthood/module1-gate/GateSecurityScreen';
-import { PaymentsScreen } from './screens/hunthood/module2-payments/PaymentsScreen';
-import { HelpdeskScreen } from './screens/hunthood/module3-helpdesk/HelpdeskScreen';
-import { AmenitiesScreen } from './screens/hunthood/module4-amenities/AmenitiesScreen';
-import { CommunityScreen } from './screens/hunthood/module5-community/CommunityScreen';
-import { SOSScreen } from './screens/hunthood/module6-sos/SOSScreen';
-import { VehiclesScreen } from './screens/hunthood/module7-vehicles/VehiclesScreen';
-import { MarketplaceScreen } from './screens/hunthood/module8-marketplace/MarketplaceScreen';
-import { HuntHoodCard } from './components/HuntHoodCard';
 import { Input, Badge, SectionHeader, Button } from './components/UI';
 import { Drawer } from './components/Drawer';
 import { AndroidMockupFrame } from './components/AndroidMockupFrame';
@@ -407,7 +388,6 @@ const HomeScreen: React.FC<{ unreadCount: number, onOpenDrawer: () => void }> = 
   };
 
   const services = [
-    { icon: <img src="https://img.icons8.com/color/48/shield.png" className="w-8 h-8" />, label: 'HuntHood', bg: 'bg-[#EBF5FF]', path: '/hunthood' },
     { icon: <img src="https://img.icons8.com/color/48/home.png" className="w-8 h-8" />, label: 'Home Loan', bg: 'bg-[#EBF5FF]', path: '/home-loan' },
     { icon: <img src="https://img.icons8.com/color/48/calculator.png" className="w-8 h-8" />, label: 'Property Worth Calculator', bg: 'bg-[#EBF5FF]', path: '/calculators' },
     { icon: <img src="https://img.icons8.com/color/48/bed.png" className="w-8 h-8" />, label: 'RommSpot', bg: 'bg-[#EBF5FF]', path: '/roomspot' },
@@ -521,11 +501,6 @@ const HomeScreen: React.FC<{ unreadCount: number, onOpenDrawer: () => void }> = 
           </div>
         </div>
 
-        {/* HuntHood Featured Card - All Society Modules */}
-        <div className="px-5">
-          <HuntHoodCard />
-        </div>
-
         {/* Popular Builders (Brand Projects) */}
         <div className="px-5">
           <h3 className="font-black text-xs text-gray-400 uppercase tracking-widest mb-4">POPULAR BUILDERS</h3>
@@ -574,11 +549,6 @@ const HomeScreen: React.FC<{ unreadCount: number, onOpenDrawer: () => void }> = 
               </div>
             ))}
           </div>
-        </div>
-
-        {/* NoBrokerHood Society - Module 1: Gate & Security Hub */}
-        <div className="px-5">
-          <HuntHoodCard />
         </div>
 
         {/* Footer CTA */}
@@ -708,9 +678,7 @@ const Wrapper = ({ user, onLogout }: { user: any; onLogout: () => void }) => {
     <>
       <Drawer user={user} isOpen={isDrawerOpen} onClose={() => setIsDrawerOpen(false)} onLogout={onLogout} />
       <Routes>
-        {/* Default route points directly to Hunt Lockdoor App */}
-        <Route path="/" element={<HuntHoodHub />} />
-        <Route path="/property" element={<><HomeScreen onOpenDrawer={() => setIsDrawerOpen(true)} unreadCount={chats.reduce((acc, c) => acc + (c.messages[c.messages.length - 1]?.sender === 'other' && !c.messages[c.messages.length - 1]?.isRead ? 1 : 0), 0)} /><BottomNav /></>} />
+        <Route path="/" element={<><HomeScreen onOpenDrawer={() => setIsDrawerOpen(true)} unreadCount={chats.reduce((acc, c) => acc + (c.messages[c.messages.length - 1]?.sender === 'other' && !c.messages[c.messages.length - 1]?.isRead ? 1 : 0), 0)} /><BottomNav /></>} />
         <Route path="/search" element={<><SearchScreen properties={MOCK_PROPERTIES} /><BottomNav /></>} />
         <Route path="/saved" element={<><SavedScreen shortlisted={shortlisted} /><BottomNav /></>} />
         <Route path="/profile" element={<><DashboardScreen user={user} /><BottomNav /></>} />
@@ -745,29 +713,6 @@ const Wrapper = ({ user, onLogout }: { user: any; onLogout: () => void }) => {
         <Route path="/calculators" element={<CalculatorsScreen />} />
         <Route path="/subscription" element={<SubscriptionScreen />} />
         <Route path="/roomspot" element={<RoomSpot />} />
-        <Route path="/hunthood" element={<HuntHoodHub />} />
-        <Route path="/hunthood/actions" element={<YourActionsScreen />} />
-        <Route path="/hunthood/visitors" element={<VisitorsLogScreen />} />
-        <Route path="/hunthood/guards-directory" element={<GuardsDirectoryScreen />} />
-        <Route path="/hunthood/call-security" element={<GuardsDirectoryScreen />} />
-        <Route path="/hunthood/daily-help" element={<DailyHelpScreen />} />
-        <Route path="/hunthood/daily-help/:id" element={<DailyHelpProfileScreen />} />
-        <Route path="/hunthood/profile" element={<ResidentProfileScreen />} />
-        <Route path="/hunthood/notifications" element={<ResidentNotificationsScreen />} />
-        <Route path="/notifications" element={<ResidentNotificationsScreen />} />
-        <Route path="/hunthood/pre-approve" element={<PreApproveScreen />} />
-        <Route path="/pre-approve" element={<PreApproveScreen />} />
-        <Route path="/hunthood/gate" element={<GateSecurityScreen />} />
-        <Route path="/hunthood/payments" element={<PaymentsScreen />} />
-        <Route path="/hunthood/bills" element={<PaymentsScreen />} />
-        <Route path="/my-bills" element={<PaymentsScreen />} />
-        <Route path="/hunthood/helpdesk" element={<HelpdeskScreen />} />
-        <Route path="/hunthood/amenities" element={<AmenitiesScreen />} />
-        <Route path="/hunthood/community" element={<CommunityScreen />} />
-        <Route path="/hunthood/sos" element={<SOSScreen />} />
-        <Route path="/hunthood/vehicles" element={<VehiclesScreen />} />
-        <Route path="/hunthood/marketplace" element={<MarketplaceScreen />} />
-        <Route path="/hunthood-legacy" element={<HuntHoodScreen />} />
       </Routes>
     </>
   );

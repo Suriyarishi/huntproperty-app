@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Wifi,
@@ -8,15 +8,8 @@ import {
   Square,
   Volume2,
   VolumeX,
-  Power,
   Smartphone,
-  RotateCcw,
-  Check,
-  Sparkles,
-  Layers,
-  ArrowRight,
-  ShieldCheck,
-  Building2
+  Sparkles
 } from 'lucide-react';
 
 interface AndroidMockupFrameProps {
@@ -29,7 +22,6 @@ type FrameScale = '100' | '90' | '85' | 'fit';
 
 export const AndroidMockupFrame: React.FC<AndroidMockupFrameProps> = ({ children }) => {
   const navigate = useNavigate();
-  const location = useLocation();
 
   // Settings & Toggles
   const [frameEnabled, setFrameEnabled] = useState<boolean>(true);
@@ -38,8 +30,6 @@ export const AndroidMockupFrame: React.FC<AndroidMockupFrameProps> = ({ children
   const [scale, setScale] = useState<FrameScale>('100');
 
   // Dynamic Time
-  const isLockdoor = location.pathname === '/' || location.pathname.startsWith('/hunthood') || location.pathname === '/pre-approve' || location.pathname === '/my-bills' || location.pathname === '/notifications';
-
   const [currentTime, setCurrentTime] = useState<string>(() => {
     const d = new Date();
     return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
@@ -140,35 +130,6 @@ export const AndroidMockupFrame: React.FC<AndroidMockupFrameProps> = ({ children
       {/* Background Ambience */}
       <div className="absolute inset-0 bg-[radial-gradient(#94a3b8_1px,transparent_1px)] [background-size:24px_24px] opacity-25 pointer-events-none" />
       <div className="absolute w-[600px] h-[600px] bg-[#2FED9A]/10 rounded-full blur-[140px] pointer-events-none top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
-
-      {/* ======================================================== */}
-      {/* TOP APPLICATION SWITCHER (Lockdoor vs Property Portal)   */}
-      {/* ======================================================== */}
-      <div className="mb-3.5 flex items-center gap-2 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-lg border border-slate-200/80 dark:border-slate-800 z-30">
-        <button
-          onClick={() => navigate('/')}
-          className={`px-3.5 py-1.5 rounded-full text-xs font-black flex items-center gap-1.5 transition-all cursor-pointer ${
-            isLockdoor
-              ? 'bg-[#00C058] text-white shadow-xs'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-          }`}
-        >
-          <ShieldCheck size={14} strokeWidth={2.4} />
-          <span>Hunt Lockdoor</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-        </button>
-        <button
-          onClick={() => navigate('/property')}
-          className={`px-3.5 py-1.5 rounded-full text-xs font-black flex items-center gap-1.5 transition-all cursor-pointer ${
-            !isLockdoor
-              ? 'bg-slate-900 text-white shadow-xs'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-          }`}
-        >
-          <Building2 size={14} strokeWidth={2.4} />
-          <span>Hunt Property</span>
-        </button>
-      </div>
 
       {/* ======================================================== */}
       {/* ANDROID PHONE CHASSIS                                   */}
@@ -296,7 +257,7 @@ export const AndroidMockupFrame: React.FC<AndroidMockupFrameProps> = ({ children
                 /* Modern Android Gesture Bar */
                 <div className="absolute bottom-1.5 left-0 right-0 z-50 flex justify-center pointer-events-none">
                   <button
-                    onClick={() => navigate(isLockdoor ? '/' : '/property')}
+                    onClick={() => navigate('/')}
                     title="Tap for Home (Gesture Pill)"
                     className="w-32 h-1 bg-gray-500/80 hover:bg-gray-800 active:scale-95 rounded-full shadow-sm transition-all pointer-events-auto cursor-pointer"
                   />
@@ -312,7 +273,7 @@ export const AndroidMockupFrame: React.FC<AndroidMockupFrameProps> = ({ children
                     <ChevronLeft size={18} strokeWidth={2.5} />
                   </button>
                   <button
-                    onClick={() => navigate(isLockdoor ? '/' : '/property')}
+                    onClick={() => navigate('/')}
                     title="Home"
                     className="p-1 hover:text-white active:scale-90 transition-transform cursor-pointer"
                   >
